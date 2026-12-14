@@ -1,5 +1,5 @@
 const API_URL =
-    import.meta.env.VITE_API_URL || "https://gym-backed-production.up.railway.app";
+    import.meta.env.VITE_API_URL || "https://weset-backend.onrender.com";
 
 export async function apiFetch(path, options = {}) {
     const {
