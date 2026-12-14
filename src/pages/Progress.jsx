@@ -12,6 +12,7 @@ import {
 } from "recharts";
 
 import { apiFetch } from "../api";
+import AiReviewCard from "../components/AiReviewCard";
 import PageHeader from "../components/PageHeader";
 import {
     PROGRESS_METRICS,
@@ -285,6 +286,8 @@ export default function Progress({ token }) {
                                 </div>
                             )}
                         </div>
+
+                        <AiReviewCard token={token} />
                     </>
                 )}
             </div>
