@@ -34,6 +34,12 @@ The complete product plan includes the business idea, target users, brand identi
 - Profile page with the user's posts, workouts, and friends
 - Loading, error, and empty states across the main features
 - Responsive desktop and mobile layouts
+- Feed loads 20 posts at a time, and authors can edit or delete their own posts
+- Edit profile page for username, bio, and avatar photo
+- Public user profiles with follow and unfollow
+- Progress chart per exercise for top weight, volume, and reps
+- Workout routines: create, edit, share, discover, copy, and log as today's workout
+- AI Weekly Review on the progress page, with a 7 or 14 day summary and suggestions
 
 ## Technology Stack
 
@@ -43,6 +49,7 @@ The complete product plan includes the business idea, target users, brand identi
 - Supabase Authentication and Storage
 - GSAP and ScrollTrigger
 - React Icons
+- Recharts for the progress chart
 - Manrope font
 - Vitest and React Testing Library
 - Vercel
@@ -59,6 +66,13 @@ The complete product plan includes the business idea, target users, brand identi
 | `/food` | Search nutrition data and healthy meals |
 | `/friends` | Find users, manage requests, and view friends |
 | `/profile` | View personal activity, posts, workouts, and friends |
+| `/profile/edit` | Change username, bio, and avatar |
+| `/users/:id` | View another user's profile, posts, and routines, and follow them |
+| `/progress` | Progress chart per exercise and the AI Weekly Review |
+| `/routines` | Your routines and the Discover tab for public routines |
+| `/routines/new` | Create a routine |
+| `/routines/:id` | Routine details, log today, copy, edit, or delete |
+| `/routines/:id/edit` | Edit your routine |
 
 ## Project Structure
 
@@ -136,6 +150,11 @@ The committed Vitest and React Testing Library tests cover the main frontend beh
 - Feed loading, empty, error, post, friend-request, and Create Post modal states
 - Workout loading, creation, editing, deletion confirmation, and API errors
 - Shared layout, page header, Create Post modal, and feed utility behavior
+- Feed paging and editing or deleting your own posts
+- Edit profile, public user profiles, and follow buttons
+- Progress chart stats, exercise switching, chart measures, empty, and error states
+- Routines list, Discover, and routine actions
+- AI Weekly Review loading, result, template fallback, and error states
 
 CSS implementation-detail tests are intentionally excluded. The tests focus on behavior a user can see or trigger.
 
@@ -154,6 +173,14 @@ CSS implementation-detail tests are intentionally excluded. The tests focus on b
 3. The frontend sends the post content and image information to the Express API.
 4. The saved post appears in the social feed.
 
+## How the AI Weekly Review Works
+
+1. On `/progress`, the user chooses 7 or 14 days and clicks Generate.
+2. The frontend calls `POST /ai/weekly-review` on the Express API. The Groq key stays on the server and never reaches the browser.
+3. The backend works out the workout numbers and asks Groq to write a summary and suggestions.
+4. The card shows sessions, sets, volume, PRs, the summary, the suggestions, and any body parts not trained.
+5. If the AI is unavailable, the card shows a basic template review and says so.
+
 ## Deployment
 
 The frontend is deployed on Vercel. Configure these variables for Production and Preview deployments:
@@ -169,7 +196,7 @@ The included `vercel.json` rewrites application routes to `index.html`, allowing
 ## Current Verification Status
 
 - Production build: passing
-- Frontend automated tests: 32 passing across 8 test files
+- Frontend automated tests: 71 passing across 13 test files
 
 ## Product Identity
 
