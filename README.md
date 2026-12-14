@@ -15,7 +15,7 @@ The complete product plan includes the business idea, target users, brand identi
 ## Live Application
 
 - Frontend: [https://weset.vercel.app](https://weset.vercel.app)
-- Backend API: [https://gym-backed-production.up.railway.app](https://gym-backed-production.up.railway.app)
+- Backend API: [https://weset-backend.onrender.com](https://weset-backend.onrender.com)
 - Backend repository: [https://github.com/tehhongjun6-alt/gym-backed](https://github.com/tehhongjun6-alt/gym-backed)
 
 ## Core Features
@@ -186,7 +186,7 @@ CSS implementation-detail tests are intentionally excluded. The tests focus on b
 The frontend is deployed on Vercel. Configure these variables for Production and Preview deployments:
 
 ```env
-VITE_API_URL=https://gym-backed-production.up.railway.app
+VITE_API_URL=https://weset-backend.onrender.com
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 ```
