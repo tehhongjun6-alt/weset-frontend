@@ -62,23 +62,23 @@ export default function Profile({ token }) {
             const [
                 profileData,
                 workoutsData,
-                postsData,
                 friendsData,
             ] = await Promise.all([
                 apiFetch("/whoami", { token }),
                 apiFetch("/workouts", { token }),
-                apiFetch("/posts", { token }),
                 apiFetch("/friends", { token }),
             ]);
 
+            // GET /posts is paginated now, so ask for this user's posts only.
+            // Step 2 (the new profile pages) will add "load more" here too.
+            const postsData = await apiFetch(
+                `/posts?author=${profileData.id}&limit=50`,
+                { token }
+            );
+
             setProfile(profileData);
             setWorkouts(workoutsData);
-            setPosts(
-                postsData.filter(
-                    (post) =>
-                        post.author_id === profileData.id
-                )
-            );
+            setPosts(postsData.posts);
             setFriends(friendsData);
         } catch (requestError) {
             setError(requestError.message);

@@ -224,6 +224,93 @@
     font-weight: 800;
 }
 
+.fit-notice-error {
+    border-color: rgba(255, 107, 107, 0.3);
+    color: #ffc2c2;
+    background: rgba(255, 107, 107, 0.08);
+}
+
+.fit-post-actions {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.fit-action-button {
+    padding: 7px 11px;
+    border: 1px solid var(--app-line);
+    border-radius: 10px;
+    color: var(--app-text);
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fit-action-button:hover:not(:disabled) {
+    background: var(--app-surface-raised);
+}
+
+.fit-action-button.is-danger {
+    color: #ff9b9b;
+}
+
+.fit-action-button:disabled {
+    color: var(--app-muted);
+    cursor: default;
+}
+
+.fit-edit-form {
+    display: grid;
+    gap: 8px;
+    padding: 12px 2px 0;
+    color: var(--app-muted);
+    font-size: 12px;
+}
+
+.fit-edit-form textarea,
+.fit-edit-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--app-line);
+    border-radius: 10px;
+    color: var(--app-text);
+    background: var(--app-surface-raised);
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.fit-edit-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.fit-edit-buttons .fit-friend-button {
+    margin-left: 0;
+}
+
+.fit-load-more {
+    display: block;
+    margin: 24px auto 8px;
+    padding: 11px 22px;
+    border: 1px solid var(--app-line);
+    border-radius: 12px;
+    color: var(--app-text);
+    background: var(--app-surface-raised);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.fit-load-more:disabled {
+    color: var(--app-muted);
+    cursor: default;
+}
+
 .fit-visibility {
     display: inline-block;
     margin-top: 8px;
