@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
     BrowserRouter,
     Navigate,
@@ -20,6 +20,9 @@ import Signup from "./pages/Signup";
 import UserProfile from "./pages/UserProfile";
 import Workouts from "./pages/Workouts";
 import { supabaseAuth } from "./supabaseAuth";
+
+// The chart library is large, so this page is only downloaded when opened.
+const Progress = lazy(() => import("./pages/Progress"));
 
 export default function App() {
     const [token, setToken] = useState(
@@ -105,6 +108,15 @@ export default function App() {
                         <Route
                             path="/workouts"
                             element={<Workouts token={token} />}
+                        />
+
+                        <Route
+                            path="/progress"
+                            element={
+                                <Suspense fallback={null}>
+                                    <Progress token={token} />
+                                </Suspense>
+                            }
                         />
 
                         <Route
