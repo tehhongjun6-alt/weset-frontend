@@ -5,23 +5,17 @@ import {
     useState,
 } from "react";
 
+import { Link } from "react-router-dom";
+
 import { apiFetch } from "../api";
+import Avatar from "../components/Avatar";
+import { getInitials } from "../components/avatarUtils";
 import CreatePostModal from "../components/CreatePostModal";
 import {
     formatRelativeTime,
     getFriendshipLabel,
 } from "./feedUtils";
 import "../styles/pages/Feed.css";
-
-function getInitials(username = "") {
-    return username
-        .trim()
-        .split(/\s+/)
-        .map((part) => part[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase() || "W";
-}
 
 export default function FitFeed({ token }) {
     const [posts, setPosts] = useState([]);
@@ -319,6 +313,9 @@ export default function FitFeed({ token }) {
                         getFriendshipLabel(friendshipStatus);
                     const canAddFriend = friendshipStatus === "none";
                     const imageIsBroken = brokenImages.has(post.id);
+                    const profileLink = isOwnPost
+                        ? "/profile"
+                        : `/users/${post.author_id}`;
 
                     return (
                         <article
@@ -326,15 +323,26 @@ export default function FitFeed({ token }) {
                             key={post.id}
                         >
                             <header className="fit-post-header">
-                                <span
-                                    className="fit-avatar"
+                                <Link
+                                    to={profileLink}
+                                    className="fit-avatar-link"
+                                    tabIndex={-1}
                                     aria-hidden="true"
                                 >
-                                    {getInitials(post.author)}
-                                </span>
+                                    <Avatar
+                                        className="fit-avatar"
+                                        username={post.author}
+                                        avatarUrl={post.author_avatar_url}
+                                    />
+                                </Link>
 
                                 <div className="fit-post-author">
-                                    <strong>{post.author}</strong>
+                                    <Link
+                                        to={profileLink}
+                                        className="fit-author-link"
+                                    >
+                                        <strong>{post.author}</strong>
+                                    </Link>
                                     <span>
                                         {formatRelativeTime(post.created_at)}
                                     </span>

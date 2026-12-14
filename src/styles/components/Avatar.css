@@ -1,0 +1,12 @@
+/* Size and colours come from the class passed in (fit-avatar, profile-avatar...). */
+.weset-avatar {
+    overflow: hidden;
+}
+
+.weset-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}

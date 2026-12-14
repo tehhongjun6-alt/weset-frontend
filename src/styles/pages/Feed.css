@@ -224,6 +224,20 @@
     font-weight: 800;
 }
 
+.fit-avatar-link {
+    flex: 0 0 auto;
+    border-radius: 50%;
+}
+
+.fit-author-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.fit-author-link:hover {
+    text-decoration: underline;
+}
+
 .fit-notice-error {
     border-color: rgba(255, 107, 107, 0.3);
     color: #ffc2c2;

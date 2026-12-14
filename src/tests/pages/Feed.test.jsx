@@ -14,6 +14,8 @@ import {
     vi,
 } from "vitest";
 
+import { MemoryRouter } from "react-router-dom";
+
 import { apiFetch } from "../../api";
 import Feed from "../../pages/Feed";
 
@@ -113,7 +115,7 @@ describe("WESET Fit feed", () => {
 
     it("renders Instagram-inspired posts without like or comment actions", async () => {
         mockSuccessfulLoad();
-        const { container } = render(<Feed token="token" />);
+        const { container } = render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
 
         expect(
             await screen.findByRole("region", {
@@ -143,7 +145,7 @@ describe("WESET Fit feed", () => {
 
     it("shows Edit and Delete only on the user's own post", async () => {
         mockSuccessfulLoad();
-        render(<Feed token="token" />);
+        render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
 
         await screen.findByText("Recovery day notes.");
 
@@ -158,7 +160,7 @@ describe("WESET Fit feed", () => {
 
     it("edits the user's own post", async () => {
         mockSuccessfulLoad();
-        render(<Feed token="token" />);
+        render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
 
         fireEvent.click(
             await screen.findByRole("button", { name: "Edit" })
@@ -192,7 +194,7 @@ describe("WESET Fit feed", () => {
         const confirmSpy = vi
             .spyOn(window, "confirm")
             .mockReturnValue(true);
-        render(<Feed token="token" />);
+        render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
 
         fireEvent.click(
             await screen.findByRole("button", { name: "Delete" })
@@ -216,7 +218,7 @@ describe("WESET Fit feed", () => {
         const confirmSpy = vi
             .spyOn(window, "confirm")
             .mockReturnValue(false);
-        render(<Feed token="token" />);
+        render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
 
         fireEvent.click(
             await screen.findByRole("button", { name: "Delete" })
@@ -270,7 +272,7 @@ describe("WESET Fit feed", () => {
             return Promise.reject(new Error(`Unexpected ${path}`));
         });
 
-        const { container } = render(<Feed token="token" />);
+        const { container } = render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
 
         fireEvent.click(
             await screen.findByRole("button", { name: "Load more" })
@@ -287,7 +289,7 @@ describe("WESET Fit feed", () => {
 
     it("shows friendship controls only for another user's post", async () => {
         mockSuccessfulLoad();
-        render(<Feed token="token" />);
+        render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
 
         const addFriend = await screen.findByRole("button", {
             name: "Add Friend",
@@ -339,7 +341,7 @@ describe("WESET Fit feed", () => {
             return Promise.resolve([]);
         });
 
-        render(<Feed token="token" />);
+        render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
 
         expect(
             await screen.findByText(
@@ -357,7 +359,7 @@ describe("WESET Fit feed", () => {
                 })
         );
 
-        render(<Feed token="token" />);
+        render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
         expect(
             screen.getByText("Loading your Fit feed...")
         ).toBeInTheDocument();
@@ -375,7 +377,7 @@ describe("WESET Fit feed", () => {
 
     it("opens the separate Create Post modal from navigation", async () => {
         mockSuccessfulLoad();
-        render(<Feed token="token" />);
+        render(<MemoryRouter><Feed token="token" /></MemoryRouter>);
         await screen.findByRole("region", { name: "WESET Fit feed" });
 
         document.dispatchEvent(
