@@ -4,8 +4,10 @@ import { Navigate, useParams } from "react-router-dom";
 
 import { apiFetch } from "../api";
 import Avatar from "../components/Avatar";
+import RoutineCard from "../components/RoutineCard";
 import { getFriendshipLabel } from "./feedUtils";
 import "../styles/pages/Profile.css";
+import "../styles/pages/Routines.css";
 
 export default function UserProfile({ token }) {
     const { id } = useParams();
@@ -18,6 +20,7 @@ export default function UserProfile({ token }) {
     const [friendBusy, setFriendBusy] = useState(false);
     const [error, setError] = useState("");
     const [actionError, setActionError] = useState("");
+    const [routines, setRoutines] = useState([]);
 
     const loadPage = useCallback(async () => {
         setLoading(true);
@@ -46,6 +49,27 @@ export default function UserProfile({ token }) {
 
         return () => window.clearTimeout(timer);
     }, [loadPage]);
+
+    // Their public routines. If this fails the rest of the page still works.
+    useEffect(() => {
+        let cancelled = false;
+
+        apiFetch(`/routines?author=${id}`, { token })
+            .then((data) => {
+                if (!cancelled) {
+                    setRoutines(data?.routines || []);
+                }
+            })
+            .catch(() => {
+                if (!cancelled) {
+                    setRoutines([]);
+                }
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [id, token]);
 
     async function handleLoadMore() {
         const lastPost = posts[posts.length - 1];
@@ -217,6 +241,24 @@ export default function UserProfile({ token }) {
                 )}
 
                 <div className="profile-content">
+                    {routines.length > 0 && (
+                        <section
+                            className="profile-routines"
+                            aria-labelledby="profile-routines-title"
+                        >
+                            <h2 id="profile-routines-title">Routines</h2>
+                            <div className="routine-grid">
+                                {routines.map((routine) => (
+                                    <RoutineCard
+                                        key={routine.id}
+                                        routine={routine}
+                                        showAuthor={false}
+                                    />
+                                ))}
+                            </div>
+                        </section>
+                    )}
+
                     {posts.length === 0 ? (
                         <div className="profile-empty">
                             <FiImage aria-hidden="true" />

@@ -52,8 +52,12 @@ function renderAt(path) {
     );
 }
 
-function mockProfile(profile) {
+function mockProfile(profile, routines = []) {
     apiFetch.mockImplementation((path, options = {}) => {
+        if (path === `/routines?author=${profile.id}`) {
+            return Promise.resolve({ routines });
+        }
+
         if (path === `/users/${profile.id}`) {
             return Promise.resolve(profile);
         }
@@ -141,5 +145,25 @@ describe("another user's profile", () => {
         renderAt("/users/missing");
 
         expect(await screen.findByText("User not found")).toBeInTheDocument();
+    });
+
+    it("shows their public routines", async () => {
+        mockProfile(otherUser, [
+            {
+                id: 4,
+                title: "Leg Day",
+                description: "",
+                visibility: "public",
+                author: "mika",
+                exercise_count: 3,
+                copy_count: 1,
+                body_parts: ["leg"],
+            },
+        ]);
+        renderAt("/users/user-2");
+
+        const link = await screen.findByRole("link", { name: /Leg Day/ });
+        expect(link).toHaveAttribute("href", "/routines/4");
+        expect(screen.getByText("3 exercises")).toBeInTheDocument();
     });
 });

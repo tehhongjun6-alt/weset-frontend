@@ -702,3 +702,13 @@
         grid-column: 1 / -1;
     }
 }
+
+/* Public routines on another user's profile */
+.profile-routines {
+    margin-bottom: 24px;
+}
+
+.profile-routines h2 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+}
